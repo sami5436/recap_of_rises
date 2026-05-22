@@ -6,7 +6,7 @@ Captured from the initial brainstorm. Treat this as the source of truth for what
 
 - **Schedule:** Monday–Friday, ~8:00am ET (pre-market).
 - **Mechanism:** Claude Code `/schedule` remote agent.
-- **Skipped:** U.S. market holidays. The agent should detect and exit early.
+- **Skipped:** U.S. market full-day closures, per `docs/holidays-2026.md`. The agent looks up today's date there before doing any other work; if it matches a full closure, it writes a one-line stub report and exits. Early-close days (e.g. Black Friday, Christmas Eve) do **not** skip — pre-market is unaffected.
 
 ## Universe
 
