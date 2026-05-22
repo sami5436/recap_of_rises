@@ -33,7 +33,11 @@ For each of the 10 tickers, the agent:
 
 ## Verdict bar
 
-**VERIFIED requires a primary source.** Reuters / Bloomberg / CNBC alone is *not* enough — they often report on rumors. The bar is: a document the company or regulator published themselves.
+**VERIFIED requires a primary source with an audit trail.** Specifically: an IR/newsroom page, a SEC filing on EDGAR, or a press wire (Business Wire, GlobeNewswire, PR Newswire, ACCESSWIRE).
+
+What is **not** enough:
+- Reuters / Bloomberg / CNBC alone — they often report on rumors.
+- Company social media (X, blog posts) alone — posts can be deleted or edited, no audit trail. If a social post is the only "primary" source, mark UNVERIFIED and mention the post in the catalyst description.
 
 ## Output
 
