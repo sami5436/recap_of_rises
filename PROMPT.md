@@ -40,9 +40,15 @@ Split the remaining tickers into two buckets:
 - **Large-cap:** market cap ≥ $2B → take top 5 by % gain
 - **Small-cap:** market cap < $2B → take top 5 by % gain
 
+**Empty bucket handling.** It is normal for one bucket (usually large-cap) to be empty — biggest pre-market % movers are often all small caps. If a bucket has zero qualifying tickers, write a single line under that section: `*No qualifying tickers today.*` Do NOT pad it with lower-ranked names from the other bucket. Do NOT error out.
+
 ### Fallback: Yahoo unavailable
 
-If Yahoo fails the header check or is unreachable, WebFetch `https://finviz.com/screener.ashx?v=111&s=ta_topgainers`. This is **intraday** top gainers, not pre-market — when you use this fallback, every row in the report must be labeled "intraday %" rather than "pre-market %" and the summary line must include "(Yahoo unavailable — using Finviz intraday fallback)".
+If Yahoo fails the header check or is unreachable, WebFetch this exact URL:
+
+`https://finviz.com/screener.ashx?v=111&s=ta_topgainers&c=1,2,3,4,6,7,65,66,67`
+
+The custom column list (`c=...`) is required — without it, % change and volume come back as dashes. Use this URL verbatim. This is **intraday** top gainers, not pre-market — when you use this fallback, every row in the report must be labeled "intraday %" rather than "pre-market %" and the summary line must include "(Yahoo unavailable — using Finviz intraday fallback)".
 
 ## Step 3 — Per-ticker primary-source hunt
 
@@ -55,7 +61,9 @@ For each of the (up to) 10 tickers, walk the source order in `docs/SOURCES.md`:
 **Stop at the first hit.** Record the URL and a one-line catalyst summary.
 
 **Verdict bar:**
-- **VERIFIED** = a document the company or SEC published. A news article alone (Reuters/Bloomberg/CNBC) is NOT enough.
+- **VERIFIED** = a document the company or SEC published *with an audit trail*: IR/newsroom page, SEC filing on EDGAR, or a press wire (Business Wire, GlobeNewswire, PR Newswire, ACCESSWIRE).
+- A news article alone (Reuters/Bloomberg/CNBC) is NOT enough.
+- **Company social media (X, blog posts) does NOT count toward VERIFIED on its own** — posts can be deleted or edited and lack the audit trail of a wire or filing. If a social post is the only source, mark UNVERIFIED and note the post in the catalyst summary.
 - **UNVERIFIED — speculative** = no primary source found in the search budget. List whatever secondary chatter exists in the report for context, but do not promote it to a catalyst.
 
 Search budget per ticker: ~3–5 minutes of searching. Don't spiral. If you can't find a primary source quickly, mark UNVERIFIED and move on.
