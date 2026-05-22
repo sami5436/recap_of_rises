@@ -18,10 +18,16 @@ So I can scan a single page before the open and know which gainers have substanc
 ## Repo layout
 
 ```
-reports/        # daily markdown briefings, one per trading day
-docs/SPEC.md    # scope, rules, validation logic
-docs/SOURCES.md # scraping targets & fallback order
+PROMPT.md              # the prompt /schedule actually runs each morning
+reports/               # daily markdown briefings, one per trading day
+docs/SPEC.md           # scope, rules, validation logic
+docs/SOURCES.md        # scraping targets & fallback order
+docs/holidays-2026.md  # cached NYSE calendar (full closures + early closes)
 ```
+
+## Activating the schedule
+
+The prompt the morning agent runs lives in `PROMPT.md`. Paste the block between its BEGIN/END markers into `/schedule create` with a Mon–Fri 8:00am America/New_York cron. (See `PROMPT.md` for the exact procedure and the rationale for every step.)
 
 ## Stack
 
