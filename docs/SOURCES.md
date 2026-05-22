@@ -4,17 +4,17 @@ All sources here are free and don't require an API key. Listed in the order the 
 
 ## Pre-market gainers (universe step)
 
-1. **Yahoo Finance — Pre-Market Gainers**
+1. **Yahoo Finance — Pre-Market Gainers** *(primary, only during 4:00–9:30am ET)*
    `https://finance.yahoo.com/markets/stocks/pre-market-gainers/`
-   Primary source. Has ticker, % change, pre-market volume, market cap.
+   Loads without auth. Columns: Symbol, Name, Price, Change, % Change, Volume, Avg Vol, Market Cap, P/E, 52wk Change.
 
-2. **MarketWatch — Pre-Market Movers**
-   `https://www.marketwatch.com/tools/screener/premarket`
-   Cross-check for Yahoo. Useful if Yahoo's layout breaks.
+   ⚠️ **Outside pre-market hours, this URL silently serves the "Most Active Today" table instead of pre-market gainers** — same layout, different data. Before trusting rows the agent must confirm the page header reads "Pre-Market Gainers." If it reads "Most Active Stocks," treat Yahoo as unavailable and fall through.
 
-3. **Finviz — Top Gainers** (fallback, intraday only)
+2. **Finviz — Top Gainers** *(fallback)*
    `https://finviz.com/screener.ashx?v=111&s=ta_topgainers`
-   Use if neither pre-market source is reachable. Note: not pre-market specific.
+   Loads without auth. Quotes ~15 min delayed. **Intraday top gainers, NOT pre-market specific** — when used, the report must label rows as "intraday %" rather than "pre-market %" and note Yahoo was unavailable.
+
+See `SMOKE-TEST-yahoo.md` for the test that produced these notes.
 
 ## Primary-source validation (per-ticker step)
 
